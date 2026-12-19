@@ -42,9 +42,4 @@ jobs:
           ls -lh ZhiyanWebView.ipa
 
       - name: Publish release with IPA
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release create "build-${{ github.run_number }}" ZhiyanWebView.ipa \
-            --title "ZhiyanWebView IPA build ${{ github.run_number }}" \
-            --notes "Unsigned IPA. Install via AltStore or Sideloadly with your Apple ID."
+        run: GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh release create "build-${{ github.run_number }}" ZhiyanWebView.ipa --title "ZhiyanWebView IPA build ${{ github.run_number }}" --notes "Unsigned IPA. Install via AltStore or Sideloadly with your Apple ID."
