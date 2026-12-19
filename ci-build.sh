@@ -14,6 +14,7 @@ xcodebuild \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
+  IPHONEOS_DEPLOYMENT_TARGET=16.0 \
   build
 
 mkdir -p Payload
