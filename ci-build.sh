@@ -23,8 +23,7 @@ zip -r ZhiyanWebView.ipa Payload
 ls -lh ZhiyanWebView.ipa
 
 # Extract the token actions/checkout persisted in git config, for gh release.
-HEADER=$(git config --get http.https://github.com/.extraheader || true)
-TOKEN=$(echo "$HEADER" | sed 's/.*Basic //' | base64 -d | cut -d: -f2)
+TOKEN=$(python3 -c "import subprocess,base64; h=subprocess.check_output(['git','config','--get','http.https://github.com/.extraheader']).decode().strip(); print(base64.b64decode(h.split()[-1]).decode().split(':',1)[1])")
 export GH_TOKEN="$TOKEN"
 
 TAG="build-$(date +%Y%m%d%H%M%S)"
