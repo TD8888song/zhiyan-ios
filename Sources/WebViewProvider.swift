@@ -73,7 +73,7 @@ extension WebViewProvider: WKNavigationDelegate {
         errorMessage = error.localizedDescription
     }
 
-    func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSessionAuthChallengeDisposition, URLCredential?) -> Void) {
+    func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         // Let the remote service's own login/basic auth flow handle credentials.
         completionHandler(.performDefaultHandling, nil)
     }
