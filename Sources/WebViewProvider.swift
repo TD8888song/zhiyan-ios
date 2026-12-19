@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import UIKit
 import WebKit
 
@@ -9,16 +10,17 @@ final class WebViewProvider: NSObject, ObservableObject {
     @Published private(set) var canGoBack = false
     @Published private(set) var canGoForward = false
     @Published private(set) var pageTitle = ""
-    @Published private(set) var errorMessage: String?
+    @Published var errorMessage: String?
 
     private(set) var currentURL: URL?
 
-    init() {
+    override init() {
+        super.init()
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.allowsBackForwardNavigationGestures = true
         webView.scrollView.backgroundColor = .systemBackground
-        webView.isInspectable = true
+        if #available(iOS 16.4, *) { webView.isInspectable = true }
 
         webView.addObserver(self, forKeyPath: #keyPath(WKWebView.estimatedProgress), options: [.new], context: nil)
         webView.addObserver(self, forKeyPath: #keyPath(WKWebView.title), options: [.new], context: nil)
