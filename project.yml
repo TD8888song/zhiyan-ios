@@ -1,1 +1,21 @@
 name: ZhiyanWebView
+options:
+  bundleIdPrefix: com.zhiyan
+  createIntermediateGroups: true
+targets:
+  ZhiyanWebView:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhiyan.ZhiyanWebView
+        PRODUCT_NAME: ZhiyanWebView
+        CFBundleDisplayName: 纸砚 PDF
+        INFOPLIST_FILE: Sources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
